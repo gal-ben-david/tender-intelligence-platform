@@ -1,5 +1,1 @@
-.env
-__pycache__/
-vector_store/
-data/raw_tenders/
-data/processed/
+.DS_Store
