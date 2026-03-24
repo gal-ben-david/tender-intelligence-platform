@@ -20,8 +20,17 @@ def extract_pdf(pdf_path: str) -> List[Dict]:
 
     pages = []
     with fitz.open(str(path)) as doc:
-        for i, page in enumerate(doc):
-            text = page.get_text()
+       for i, page in enumerate(doc):
+            blocks = page.get_text("blocks", sort=True)
+            lines = []
+            for block in blocks:
+                if block[6] != 0:        # skip image blocks (type 1)
+                    continue
+                block_text = block[4].strip()
+                if block_text:
+                    # collapse intra-block newlines so each paragraph is one line
+                    lines.append(" ".join(block_text.splitlines()))
+            text = "\n".join(lines)
             pages.append({
                 "page_num": i + 1,
                 "text": text,
